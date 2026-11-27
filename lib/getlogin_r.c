@@ -1,6 +1,6 @@
 /* Provide a working getlogin_r for systems which lack it.
 
-   Copyright (C) 2005-2007, 2010-2025 Free Software Foundation, Inc.
+   Copyright (C) 2005-2007, 2010-2026 Free Software Foundation, Inc.
 
    This file is free software: you can redistribute it and/or modify
    it under the terms of the GNU Lesser General Public License as
@@ -54,14 +54,13 @@ getlogin_r (char *name, size_t size)
 #undef getlogin_r
 #if defined _WIN32 && ! defined __CYGWIN__
   /* Native Windows platform.  */
-  DWORD sz;
 
   /* When size > 0x7fff, the doc says that GetUserName will fail.
      Actually, on Windows XP SP3, it succeeds.  But let's be safe,
      for the sake of older Windows versions.  */
   if (size > 0x7fff)
     size = 0x7fff;
-  sz = size;
+  DWORD sz = size;
   if (!GetUserName (name, &sz))
     {
       if (GetLastError () == ERROR_INSUFFICIENT_BUFFER)
@@ -112,7 +111,7 @@ getlogin_r (char *name, size_t size)
     char tty[1024];
     if (ttyname_r (STDIN_FILENO, tty, sizeof (tty)) == 0)
       {
-        /* We cannot use read_utmp here, since it is not multithread-safe.  */
+        /* We cannot use read_utmp here, since it is not thread-safe.  */
         /* Fallback for systems which don't maintain an utmp database
            or for ttys that are not recorded in that the utmp database:
            Look at the owner of that tty.  */
@@ -157,7 +156,7 @@ getlogin_r (char *name, size_t size)
             return ENOMEM;
           ret = getlogin_r (room, size + 1);
           /* The untruncated result should be the same as in the first call.  */
-          if (ret == 0 && memcmp (name, room, size) != 0)
+          if (ret == 0 && !memeq (name, room, size))
             /* The untruncated result would have been different.  */
             ret = ERANGE;
           freea (room);
@@ -166,16 +165,13 @@ getlogin_r (char *name, size_t size)
   return ret;
 #else
   /* Platform with a getlogin() function.  */
-  char *n;
-  size_t nlen;
-
   errno = 0;
-  n = getlogin ();
+  char *n = getlogin ();
   if (!n)
     /* ENOENT is a reasonable errno value if getlogin returns NULL.  */
     return (errno != 0 ? errno : ENOENT);
 
-  nlen = strlen (n);
+  size_t nlen = strlen (n);
   if (size <= nlen)
     return ERANGE;
   memcpy (name, n, nlen + 1);

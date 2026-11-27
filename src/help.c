@@ -1,9 +1,9 @@
 /**************************************************************************
  *   help.c  --  This file is part of GNU nano.                           *
  *                                                                        *
- *   Copyright (C) 2000-2011, 2013-2025 Free Software Foundation, Inc.    *
+ *   Copyright (C) 2000-2011, 2013-2026 Free Software Foundation, Inc.    *
  *   Copyright (C) 2017 Rishabh Dave                                      *
- *   Copyright (C) 2014-2019 Benno Schulenberg                            *
+ *   Copyright (C) 2014-2020, 2026 Benno Schulenberg                      *
  *                                                                        *
  *   GNU nano is free software: you can redistribute it and/or modify     *
  *   it under the terms of the GNU General Public License as published    *
@@ -150,16 +150,14 @@ void help_init(void)
 #endif /* ENABLE_BROWSER */
 #ifdef ENABLE_SPELLER
 	else if (currmenu == MSPELL) {
-		htx[0] = N_("Spell Check Help Text\n\n "
-				"The spell checker checks the spelling of all text in "
-				"the current file.  When an unknown word is "
-				"encountered, it is highlighted and a replacement can "
-				"be edited.  It will then prompt to replace every "
-				"instance of the given misspelled word in the current "
-				"file, or, if you have selected text with the mark, in "
-				"the selected text.\n\n The following function keys "
-				"are available in Spell Check mode:\n\n");
-		htx[1] = NULL;
+		htx[0] = N_("=== Spelling correction ===\n\n "
+				"The spell checker has examined the spelling of all text "
+				"in the current buffer or marked region.  An unknown word "
+				"has been encountered -- it is highlighted and a replacement "
+				"can now be edited.  After this you will be asked whether "
+				"to replace each instance of that unknown word.\n\n");
+		htx[1] = N_(" The following function keys "
+				"are available at this prompt:\n\n");
 		htx[2] = NULL;
 	}
 #endif /* ENABLE_SPELLER */
@@ -215,15 +213,15 @@ void help_init(void)
 	}
 
 	htx[0] = _(htx[0]);
-	if (htx[1] != NULL)
+	if (htx[1])
 		htx[1] = _(htx[1]);
-	if (htx[2] != NULL)
+	if (htx[2])
 		htx[2] = _(htx[2]);
 
 	allocsize += strlen(htx[0]);
-	if (htx[1] != NULL)
+	if (htx[1])
 		allocsize += strlen(htx[1]);
-	if (htx[2] != NULL)
+	if (htx[2])
 		allocsize += strlen(htx[2]);
 
 	/* Calculate the length of the descriptions of the shortcuts.
@@ -251,9 +249,9 @@ void help_init(void)
 
 	/* Now add the text we want. */
 	strcpy(help_text, htx[0]);
-	if (htx[1] != NULL)
+	if (htx[1])
 		strcat(help_text, htx[1]);
-	if (htx[2] != NULL)
+	if (htx[2])
 		strcat(help_text, htx[2]);
 
 	/* Remember this end-of-introduction, start-of-shortcuts. */
@@ -274,10 +272,10 @@ void help_init(void)
 				if (++tally == 1) {
 					sprintf(ptr, "%s                ", s->keystr);
 					/* Unicode arrows take three bytes instead of one. */
-					ptr += (strstr(s->keystr, "\xE2") != NULL ? 9 : 7);
+					ptr += (strstr(s->keystr, "\xE2") ? 9 : 7);
 				} else {
 					sprintf(ptr, "(%s)       ", s->keystr);
-					ptr += (strstr(s->keystr, "\xE2") != NULL ? 12 : 10);
+					ptr += (strstr(s->keystr, "\xE2") ? 12 : 10);
 					break;
 				}
 			}
@@ -296,23 +294,15 @@ void help_init(void)
 	}
 
 #ifndef NANO_TINY
-	/* And the toggles... */
+	/* In the main help text, show the toggles in their original order. */
 	if (currmenu == MMAIN) {
-		int maximum = 0, counter = 0;
-
-		/* First see how many toggles there are. */
-		for (s = sclist; s != NULL; s = s->next)
-			maximum = (s->toggle && s->ordinal > maximum) ? s->ordinal : maximum;
-
-		/* Now show them in the original order. */
-		while (counter < maximum) {
-			counter++;
+		for (int flag = ZERO; flag <= USE_MOUSE; flag++) {
 			for (s = sclist; s != NULL; s = s->next)
-				if (s->toggle && s->ordinal == counter) {
+				if (s->toggle == flag) {
 					ptr += sprintf(ptr, "%s\t\t %s %s\n", (s->menus & MMAIN ? s->keystr : ""),
 								_(epithet_of_flag(s->toggle)), _("enable/disable"));
-					/* Add a blank like between two groups. */
-					if (s->toggle == NO_SYNTAX)
+					/* Add blank line in three places to separate four grouplets. */
+					if (s->toggle == LINE_NUMBERS || s->toggle == SOFTWRAP || s->toggle == AUTOINDENT)
 						ptr += sprintf(ptr, "\n");
 					break;
 				}
@@ -339,7 +329,7 @@ void wrap_help_text_into_buffer(void)
 	}
 
 	/* Copy the help text into the just-created new buffer. */
-	while (*ptr != '\0') {
+	while (*ptr) {
 		int length, shim;
 		char *oneline;
 
@@ -404,10 +394,13 @@ void show_help(void)
 	int was_margin = margin;
 #endif
 	ssize_t was_tabsize = tabsize;
+#ifndef NANO_TINY
+	bool was_lighted = spotlighted;
+#endif
 #ifdef ENABLE_COLOR
 	char *was_syntax = syntaxstr;
 #endif
-	char *saved_answer = (answer != NULL) ? copy_of(answer) : NULL;
+	char *saved_answer = (answer) ? copy_of(answer) : NULL;
 		/* The current answer when the user invokes help at the prompt. */
 	unsigned stash[sizeof(flags) / sizeof(flags[0])];
 		/* A storage place for the current flag settings. */
@@ -437,6 +430,9 @@ void show_help(void)
 	margin = 0;
 #endif
 	tabsize = 8;
+#ifndef NANO_TINY
+	spotlighted = FALSE;
+#endif
 #ifdef ENABLE_COLOR
 	syntaxstr = "nanohelp";
 #endif
@@ -501,7 +497,7 @@ void show_help(void)
 #ifdef ENABLE_MOUSE
 		} else if (kbinput == KEY_MOUSE) {
 			int dummy_row, dummy_col;
-			get_mouseinput(&dummy_row, &dummy_col, TRUE);
+			get_mouseinput(&dummy_row, &dummy_col);
 #endif
 #ifndef NANO_TINY
 		} else if (kbinput == START_OF_PASTE) {
@@ -541,6 +537,9 @@ void show_help(void)
 	editwincols = COLS - margin - sidebar;
 #endif
 	tabsize = was_tabsize;
+#ifndef NANO_TINY
+	spotlighted = was_lighted;
+#endif
 #ifdef ENABLE_COLOR
 	syntaxstr = was_syntax;
 	have_palette = FALSE;
@@ -563,7 +562,7 @@ void show_help(void)
 	bottombars(oldmenu);
 
 #ifdef ENABLE_BROWSER
-	if (oldmenu & (MBROWSER|MWHEREISFILE|MGOTODIR))
+	if (oldmenu & (MBROWSER|MGOTODIR|MWHEREISFILE))
 		browser_refresh();
 	else
 #endif

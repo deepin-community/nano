@@ -11,7 +11,7 @@ Comment:
  
 Files: *
 Copyright: © 1999-2011, 2013-2016 Free Software Foundation, Inc.
-           © 2014-2025 The contributors to GNU nano
+           © 2014-2026 The contributors to GNU nano
 License: GPL-3+
 
 Files: doc/*.1 doc/*.5 doc/*.texi
@@ -19,7 +19,7 @@ Copyright: © 1999-2011, 2013-2025 Free Software Foundation, Inc.
 License: GFDL-NIV+ or GPL-3+
 
 Files: debian/*
-Copyright: © 1999-2025 Jordi Mallach <jordi@debian.org>
+Copyright: © 1999-2026 Jordi Mallach <jordi@debian.org>
 License: GPL-3+
 
 License: GPL-3+

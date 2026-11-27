@@ -1,14 +1,64 @@
-nano (8.5-1deepin2) unstable; urgency=medium
+nano (9.3-1) unstable; urgency=medium
 
-  * fix(cve): CVE-2026-6843
+  * The "If I must die" release.
+  * New upstream release.
+  * Update lintian overrides.
 
- -- deepin-ci-robot <packages@deepin.org>  Tue, 21 Jul 2026 09:54:42 +0800
+ -- Jordi Mallach <jordi@debian.org>  Thu, 22 Oct 2026 16:55:37 +0200
 
-nano (8.5-1deepin1) unstable; urgency=medium
+nano (9.2-1) unstable; urgency=medium
 
-  * fix(cve): CVE-2026-6842
+  * The "Amal Khalil" release.
+  * New upstream release.
+  * Sync debian/nanorc with upstream nanorc.sample.
 
- -- deepin-ci-robot <packages@deepin.org>  Fri, 17 Jul 2026 12:49:21 +0800
+ -- Jordi Mallach <jordi@debian.org>  Sun, 09 Aug 2026 14:34:05 +0200
+
+nano (9.1-1) unstable; urgency=medium
+
+  * The "Shajareh Tayyebeh Elementary School" release.
+  * New upstream release.
+  * Move to debhelper compat v14.
+  * Remove all substvar generated Depends relations, now implicit with dh14.
+  * Sync debian/nanorc with upstream nanorc.sample.
+
+ -- Jordi Mallach <jordi@debian.org>  Wed, 01 Jul 2026 10:42:41 +0200
+
+nano (9.0-1) unstable; urgency=medium
+
+  * The "Sumud" release.
+  * New upstream release.
+  * Update Standards-Version to 4.7.4, with no changes needed.
+  * Update copyright years.
+  * Sync debian/nanorc with upstream nanorc.sample.
+
+ -- Jordi Mallach <jordi@debian.org>  Fri, 17 Apr 2026 11:31:12 +0200
+
+nano (8.7.1-1) unstable; urgency=medium
+
+  * The "Yellow Line" release.
+  * New upstream release.
+  * Drop redundant Priority field for source package.
+
+ -- Jordi Mallach <jordi@debian.org>  Sun, 08 Feb 2026 23:29:41 +0100
+
+nano (8.7-1) unstable; urgency=medium
+
+  * The "Aysam Mualla" release.
+  * New upstream release.
+  * Use version 5 of watch file.
+  * Sync debian/nanorc with upstream nanorc.sample.
+  * Drop now redundant Rules-Requires-Root control field.
+
+ -- Jordi Mallach <jordi@debian.org>  Fri, 21 Nov 2025 00:18:13 +0100
+
+nano (8.6-1) unstable; urgency=medium
+
+  * The "Awdah Hathaleen" release.
+  * New upstream release.
+  * Update lintian overrides.
+
+ -- Jordi Mallach <jordi@debian.org>  Fri, 22 Aug 2025 12:33:43 +0200
 
 nano (8.5-1) unstable; urgency=medium
 

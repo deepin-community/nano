@@ -1,5 +1,5 @@
 /* Test for NaN that does not need libm.
-   Copyright (C) 2007-2025 Free Software Foundation, Inc.
+   Copyright (C) 2007-2026 Free Software Foundation, Inc.
 
    This file is free software: you can redistribute it and/or modify
    it under the terms of the GNU Lesser General Public License as
@@ -26,10 +26,10 @@
    /* GCC >= 4.0 and clang provide a type-generic built-in for isnan.
       GCC >= 4.0 also provides __builtin_isnanl, but clang doesn't.  */
 #  undef isnanl
-#  define isnanl(x) __builtin_isnan ((long double)(x))
+#  define isnanl(x) __builtin_isnan ((long double) {(x)})
 # elif defined isnan
 #  undef isnanl
-#  define isnanl(x) isnan ((long double)(x))
+#  define isnanl(x) isnan ((long double) {(x)})
 # endif
 #else
 /* Test whether X is a NaN.  */
