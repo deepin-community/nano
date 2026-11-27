@@ -1,8 +1,8 @@
 /**************************************************************************
  *   browser.c  --  This file is part of GNU nano.                        *
  *                                                                        *
- *   Copyright (C) 2001-2011, 2013-2025 Free Software Foundation, Inc.    *
- *   Copyright (C) 2015-2016, 2020, 2022 Benno Schulenberg                *
+ *   Copyright (C) 2001-2011, 2013-2026 Free Software Foundation, Inc.    *
+ *   Copyright (C) 2015, 2016, 2020, 2022, 2025 Benno Schulenberg         *
  *                                                                        *
  *   GNU nano is free software: you can redistribute it and/or modify     *
  *   it under the terms of the GNU General Public License as published    *
@@ -178,8 +178,8 @@ void browser_refresh(void)
 		/* Show information about the file: "--" for symlinks (except when
 		 * they point to a directory) and for files that have disappeared,
 		 * "(dir)" for directories, and the file size for normal files. */
-		if (lstat(filelist[index], &state) == -1 || S_ISLNK(state.st_mode)) {
-			if (stat(filelist[index], &state) == -1 || !S_ISDIR(state.st_mode))
+		if (lstat(filelist[index], &state) < 0 || S_ISLNK(state.st_mode)) {
+			if (stat(filelist[index], &state) < 0 || !S_ISDIR(state.st_mode))
 				info = copy_of("--");
 			else
 				/* TRANSLATORS: Anything more than 7 cells gets clipped. */
@@ -298,7 +298,7 @@ void search_filename(bool forwards)
 	int response;
 
 	/* If something was searched for before, show it between square brackets. */
-	if (*last_search != '\0') {
+	if (*last_search) {
 		char *disp = display_string(last_search, 0, COLS / 3, FALSE, FALSE);
 
 		thedefault = nmalloc(strlen(disp) + 7);
@@ -324,7 +324,7 @@ void search_filename(bool forwards)
 	}
 
 	/* If the user typed an answer, remember it. */
-	if (*answer != '\0') {
+	if (*answer) {
 		last_search = mallocstrcpy(last_search, answer);
 #ifdef ENABLE_HISTORIES
 		update_history(&search_history, answer, PRUNE_DUPLICATE);
@@ -341,7 +341,7 @@ void research_filename(bool forwards)
 {
 #ifdef ENABLE_HISTORIES
 	/* If nothing was searched for yet, take the last item from history. */
-	if (*last_search == '\0' && searchbot->prev != NULL)
+	if (*last_search == '\0' && searchbot->prev)
 		last_search = mallocstrcpy(last_search, searchbot->prev->data);
 #endif
 
@@ -372,7 +372,7 @@ char *strip_last_component(const char *path)
 	char *copy = copy_of(path);
 	char *last_slash = strrchr(copy, '/');
 
-	if (last_slash != NULL)
+	if (last_slash)
 		*last_slash = '\0';
 
 	return copy;
@@ -387,7 +387,7 @@ char *browse(char *path)
 		 * were in before backing up to "..". */
 	size_t old_selected;
 		/* The number of the selected file before the current selected file. */
-	DIR *dir;
+	DIR *dir = NULL;
 		/* The directory whose contents we are showing. */
 	char *chosen = NULL;
 		/* The name of the file that the user picked, or NULL if none. */
@@ -397,7 +397,7 @@ char *browse(char *path)
 
 	path = free_and_assign(path, get_full_path(path));
 
-	if (path != NULL)
+	if (path)
 		dir = opendir(path);
 
 	if (path == NULL || dir == NULL) {
@@ -414,16 +414,20 @@ char *browse(char *path)
 		present_name = mallocstrcpy(present_name, filelist[selected]);
 	}
 
-	if (dir != NULL) {
+	if (dir) {
 		/* Get the file list, and set gauge and piles in the process. */
 		read_the_list(path, dir);
 		closedir(dir);
 		dir = NULL;
 	}
 
+#ifndef NANO_TINY
+	resized_for_browser = FALSE;
+#endif
+
 	/* If something was selected before, reselect it;
 	 * otherwise, just select the first item (..). */
-	if (present_name != NULL) {
+	if (present_name) {
 		reselect(present_name);
 		free(present_name);
 		present_name = NULL;
@@ -461,7 +465,7 @@ char *browse(char *path)
 			int mouse_x, mouse_y;
 
 			/* When the user clicked in the file list, select a filename. */
-			if (get_mouseinput(&mouse_y, &mouse_x, TRUE) == 0 &&
+			if (get_mouseinput(&mouse_y, &mouse_x) == 0 &&
 						wmouse_trafo(midwin, &mouse_y, &mouse_x, FALSE)) {
 				selected = selected - selected % (usable_rows * piles) +
 								(mouse_y * piles) + (mouse_x / (gauge + 2));
@@ -486,11 +490,12 @@ char *browse(char *path)
 
 		function = interpret(kbinput);
 
-		if (function == do_help || function == full_refresh) {
-			function();
-#ifndef NANO_TINY
-			/* Simulate a terminal resize to force a directory reread,
-			 * or because the terminal dimensions might have changed. */
+		if (function == do_help)
+			do_help();
+		else if (function == full_refresh) {
+#ifdef NANO_TINY
+			full_refresh();
+#else
 			kbinput = THE_WINDOW_RESIZED;
 		} else if (function == do_toggle && get_shortcut(kbinput)->toggle == NO_HELP) {
 			TOGGLE(NO_HELP);
@@ -556,10 +561,10 @@ char *browse(char *path)
 							/* TRANSLATORS: This is a prompt. */
 							browser_refresh, _("Go To Directory")) < 0) {
 				statusbar(_("Cancelled"));
-				continue;
+				goto testresize;
 			}
 
-			path = free_and_assign(path, real_dir_from_tilde(answer));
+			path = free_and_assign(path, expand_leading_tilde(answer));
 
 			/* If the given path is relative, join it with the current path. */
 			if (*path != '/') {
@@ -568,12 +573,12 @@ char *browse(char *path)
 			}
 
 #ifdef ENABLE_OPERATINGDIR
-			if (outside_of_confinement(path, FALSE)) {
+			if (operating_dir && outside_of_confinement(path, FALSE)) {
 				/* TRANSLATORS: This refers to the confining effect of
 				 * the option --operatingdir, not of --restricted. */
 				statusline(ALERT, _("Can't go outside of %s"), operating_dir);
 				path = mallocstrcpy(path, present_path);
-				continue;
+				goto testresize;
 			}
 #endif
 			/* Snip any trailing slashes, so the name can be compared. */
@@ -601,13 +606,13 @@ char *browse(char *path)
 			/* Note: The selected file can be outside the operating
 			 * directory if it's ".." or if it's a symlink to a
 			 * directory outside the operating directory. */
-			if (outside_of_confinement(filelist[selected], FALSE)) {
+			if (operating_dir && outside_of_confinement(filelist[selected], FALSE)) {
 				statusline(ALERT, _("Can't go outside of %s"), operating_dir);
 				continue;
 			}
 #endif
 			/* If for some reason the file is inaccessible, complain. */
-			if (stat(filelist[selected], &st) == -1) {
+			if (stat(filelist[selected], &st) < 0) {
 				statusline(ALERT, _("Error reading %s: %s"),
 								filelist[selected], strerror(errno));
 				continue;
@@ -644,9 +649,10 @@ char *browse(char *path)
 		} else
 			unbound_key(kbinput);
 
+  testresize:
 #ifndef NANO_TINY
 		/* If the terminal resized (or might have), refresh the file list. */
-		if (kbinput == THE_WINDOW_RESIZED) {
+		if (kbinput == THE_WINDOW_RESIZED || resized_for_browser) {
 			/* Remember the selected file, to be able to reselect it. */
 			present_name = copy_of(filelist[selected]);
 			goto read_directory_contents;
@@ -670,15 +676,15 @@ char *browse(char *path)
  * start browsing in that directory, otherwise in the current directory. */
 char *browse_in(const char *inpath)
 {
-	char *path = real_dir_from_tilde(inpath);
+	char *path = expand_leading_tilde(inpath);
 	struct stat fileinfo;
 
 	/* If path is not a directory, try to strip a filename from it; if then
 	 * still not a directory, use the current working directory instead. */
-	if (stat(path, &fileinfo) == -1 || !S_ISDIR(fileinfo.st_mode)) {
+	if (stat(path, &fileinfo) < 0 || !S_ISDIR(fileinfo.st_mode)) {
 		path = free_and_assign(path, strip_last_component(path));
 
-		if (stat(path, &fileinfo) == -1 || !S_ISDIR(fileinfo.st_mode)) {
+		if (stat(path, &fileinfo) < 0 || !S_ISDIR(fileinfo.st_mode)) {
 			path = free_and_assign(path, realpath(".", NULL));
 
 			if (path == NULL) {
@@ -692,7 +698,7 @@ char *browse_in(const char *inpath)
 #ifdef ENABLE_OPERATINGDIR
 	/* If the resulting path isn't in the operating directory,
 	 * use the operating directory instead. */
-	if (outside_of_confinement(path, FALSE))
+	if (operating_dir && outside_of_confinement(path, FALSE))
 		path = mallocstrcpy(path, operating_dir);
 #endif
 

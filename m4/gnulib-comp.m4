@@ -1,5 +1,5 @@
 # DO NOT EDIT! GENERATED AUTOMATICALLY!
-# Copyright (C) 2002-2025 Free Software Foundation, Inc.
+# Copyright (C) 2002-2026 Free Software Foundation, Inc.
 #
 # This file is free software; you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -68,7 +68,9 @@ AC_DEFUN([gl_EARLY],
   # Code from module c32isspace:
   # Code from module c32isupper:
   # Code from module c32isxdigit:
+  # Code from module c32rtomb:
   # Code from module c32tolower:
+  # Code from module c32toupper:
   # Code from module c32width:
   # Code from module c99:
   # Code from module canonicalize-lgpl:
@@ -112,6 +114,7 @@ AC_DEFUN([gl_EARLY],
   # Code from module free-posix:
   # Code from module frexp-nolibm:
   # Code from module frexpl-nolibm:
+  # Code from module fseterr:
   # Code from module fstat:
   # Code from module fstatat:
   # Code from module futimens:
@@ -143,6 +146,7 @@ AC_DEFUN([gl_EARLY],
   # Code from module isnand-nolibm:
   # Code from module isnanf-nolibm:
   # Code from module isnanl-nolibm:
+  # Code from module issymlink:
   # Code from module iswblank:
   # Code from module iswctype:
   # Code from module iswdigit:
@@ -156,6 +160,7 @@ AC_DEFUN([gl_EARLY],
   # Code from module localcharset:
   # Code from module locale-h:
   # Code from module localeconv:
+  # Code from module localeinfo:
   # Code from module lock:
   # Code from module lstat:
   # Code from module malloc-gnu:
@@ -163,8 +168,10 @@ AC_DEFUN([gl_EARLY],
   # Code from module malloca:
   # Code from module math-h:
   # Code from module mbchar:
+  # Code from module mbiter-aux:
   # Code from module mbiterf:
   # Code from module mbrtoc32:
+  # Code from module mbrtoc32-regular:
   # Code from module mbrtowc:
   # Code from module mbsinit:
   # Code from module mbsnlen:
@@ -173,6 +180,7 @@ AC_DEFUN([gl_EARLY],
   # Code from module mbszero:
   # Code from module mbtowc:
   # Code from module memchr:
+  # Code from module memeq:
   # Code from module mempcpy:
   # Code from module memrchr:
   # Code from module minmax:
@@ -197,19 +205,21 @@ AC_DEFUN([gl_EARLY],
   # Code from module pthread-h:
   gl_ANYTHREADLIB_EARLY
   # Code from module pthread-once:
+  # Code from module pthread_sigmask:
   # Code from module raise:
   # Code from module rawmemchr:
   # Code from module readdir:
   # Code from module readlink:
   # Code from module realloc-posix:
   # Code from module regex:
+  # Code from module rewinddir:
   # Code from module save-cwd:
   # Code from module sched-h:
   # Code from module setlocale-null:
   # Code from module setlocale-null-unlocked:
   # Code from module sigaction:
   # Code from module signal-h:
-  # Code from module signbit:
+  # Code from module signbit-no-c++:
   # Code from module sigprocmask:
   # Code from module size_max:
   # Code from module snippet/_Noreturn:
@@ -222,29 +232,33 @@ AC_DEFUN([gl_EARLY],
   # Code from module stat:
   # Code from module stat-time:
   # Code from module std-gnu11:
-  # Code from module stdarg:
   # Code from module stdarg-h:
   dnl Some compilers (e.g., AIX 5.3 cc) need to be in c99 mode
   dnl for the builtin va_copy to work.  gl_PROG_CC_C99 arranges for this.
   gl_PROG_CC_C99
   # Code from module stdckdint-h:
+  # Code from module stdcountof-h:
   # Code from module stddef-h:
   # Code from module stdint-h:
   # Code from module stdio-h:
   gl_STDIO_H_EARLY
+  # Code from module stdio-windows:
   # Code from module stdlib-h:
   # Code from module strcase:
   # Code from module strcasecmp:
   # Code from module strcasestr-simple:
   # Code from module strdup-posix:
   # Code from module streq:
+  # Code from module streq-opt:
   # Code from module strerror:
   # Code from module strerror-override:
   # Code from module string-h:
   # Code from module strings-h:
   # Code from module strncasecmp:
+  # Code from module strncpy:
   # Code from module strnlen:
   # Code from module strnlen1:
+  # Code from module strnul:
   # Code from module sys_random-h:
   # Code from module sys_stat-h:
   # Code from module sys_time-h:
@@ -260,6 +274,7 @@ AC_DEFUN([gl_EARLY],
   # Code from module uchar-h:
   # Code from module unicase/base:
   # Code from module unicase/tolower:
+  # Code from module unicase/toupper:
   # Code from module unictype/base:
   # Code from module unictype/ctype-alnum:
   # Code from module unictype/ctype-alpha:
@@ -293,7 +308,6 @@ AC_DEFUN([gl_EARLY],
   # Code from module vsnprintf:
   # Code from module vsnprintf-posix:
   # Code from module vsnzprintf:
-  # Code from module wchar:
   # Code from module wchar-h:
   # Code from module wcrtomb:
   # Code from module wctype:
@@ -303,6 +317,10 @@ AC_DEFUN([gl_EARLY],
   # Code from module windows-once:
   # Code from module windows-recmutex:
   # Code from module windows-rwlock:
+  # Code from module windows-spin:
+  # Code from module windows-stat-override:
+  # Code from module windows-stat-timespec:
+  # Code from module windows-tls:
   # Code from module wmemchr:
   # Code from module wmempcpy:
   # Code from module xalloc-oversized:
@@ -432,6 +450,10 @@ AC_DEFUN([gl_INIT],
   AC_REQUIRE([gl_MBRTOC32_SANITYCHECK])
   AC_REQUIRE([gl_C32RTOMB_SANITYCHECK])
   gl_UCHAR_MODULE_INDICATOR([c32isxdigit])
+  gl_FUNC_C32RTOMB
+  gl_CONDITIONAL([GL_COND_OBJ_C32RTOMB],
+                 [test $HAVE_C32RTOMB = 0 || test $REPLACE_C32RTOMB = 1])
+  gl_UCHAR_MODULE_INDICATOR([c32rtomb])
   AC_REQUIRE([gl_UCHAR_H])
   dnl Determine REPLACE_MBSTATE_T, from which GNULIB_defined_mbstate_t is
   dnl determined.  It describes how mbrtoc32 is implemented.
@@ -439,6 +461,13 @@ AC_DEFUN([gl_INIT],
   AC_REQUIRE([gl_MBRTOC32_SANITYCHECK])
   AC_REQUIRE([gl_C32RTOMB_SANITYCHECK])
   gl_UCHAR_MODULE_INDICATOR([c32tolower])
+  AC_REQUIRE([gl_UCHAR_H])
+  dnl Determine REPLACE_MBSTATE_T, from which GNULIB_defined_mbstate_t is
+  dnl determined.  It describes how mbrtoc32 is implemented.
+  AC_REQUIRE([gl_MBSTATE_T_BROKEN])
+  AC_REQUIRE([gl_MBRTOC32_SANITYCHECK])
+  AC_REQUIRE([gl_C32RTOMB_SANITYCHECK])
+  gl_UCHAR_MODULE_INDICATOR([c32toupper])
   AC_REQUIRE([gl_UCHAR_H])
   dnl Determine REPLACE_MBSTATE_T, from which GNULIB_defined_mbstate_t is
   dnl determined.  It describes how mbrtoc32 is implemented.
@@ -557,6 +586,8 @@ AC_DEFUN([gl_INIT],
     AC_LIBOBJ([frexpl])
   fi
   gl_MATH_MODULE_INDICATOR([frexpl])
+  gl_FUNC_FSETERR
+  gl_CONDITIONAL([GL_COND_OBJ_FSETERR], [test $ac_cv_func___fseterr = no])
   gl_FUNC_FSTAT
   gl_CONDITIONAL([GL_COND_OBJ_FSTAT], [test $REPLACE_FSTAT = 1])
   AM_COND_IF([GL_COND_OBJ_FSTAT], [
@@ -608,7 +639,6 @@ AC_DEFUN([gl_INIT],
     gl_PREREQ_GETLOGIN_R
   ])
   gl_UNISTD_MODULE_INDICATOR([getlogin_r])
-  AC_REQUIRE([gl_LIB_GETLOGIN])
   gl_FUNC_GETOPT_GNU
   dnl Because of the way gl_FUNC_GETOPT_GNU is implemented (the gl_getopt_required
   dnl mechanism), there is no need to do any AC_LIBOBJ or AC_SUBST here; they are
@@ -638,8 +668,7 @@ AC_DEFUN([gl_INIT],
   gl_CONDITIONAL([GL_COND_OBJ_GETRANDOM],
                  [test $HAVE_GETRANDOM = 0 || test $REPLACE_GETRANDOM = 1])
   gl_SYS_RANDOM_MODULE_INDICATOR([getrandom])
-  AC_SUBST([LIBINTL])
-  AC_SUBST([LTLIBINTL])
+  gl_GETTEXT_H
   gl_GETTIME
   gl_FUNC_GETTIMEOFDAY
   gl_CONDITIONAL([GL_COND_OBJ_GETTIMEOFDAY],
@@ -695,6 +724,7 @@ AC_DEFUN([gl_INIT],
     AC_LIBOBJ([isnanl])
     gl_PREREQ_ISNANL
   fi
+  gl_MODULE_INDICATOR([issymlink])
   gl_FUNC_ISWBLANK
   gl_CONDITIONAL([GL_COND_OBJ_ISWBLANK],
                  [! { test $HAVE_ISWCNTRL = 0 || test $REPLACE_ISWCNTRL = 1; } && { test $HAVE_ISWBLANK = 0 || test $REPLACE_ISWBLANK = 1; }])
@@ -774,6 +804,8 @@ AC_DEFUN([gl_INIT],
     gl_PREREQ_MBRTOC32
   ])
   gl_UCHAR_MODULE_INDICATOR([mbrtoc32])
+  gl_FUNC_MBRTOC32_REGULAR
+  gl_MODULE_INDICATOR([mbrtoc32-regular])
   gl_FUNC_MBRTOWC
   gl_CONDITIONAL([GL_COND_OBJ_MBRTOWC],
                  [test $HAVE_MBRTOWC = 0 || test $REPLACE_MBRTOWC = 1])
@@ -822,6 +854,8 @@ AC_DEFUN([gl_INIT],
     gl_PREREQ_MEMCHR
   ])
   gl_STRING_MODULE_INDICATOR([memchr])
+  gl_FUNC_MEMEQ
+  gl_STRING_MODULE_INDICATOR([memeq])
   gl_FUNC_MEMPCPY
   gl_CONDITIONAL([GL_COND_OBJ_MEMPCPY],
                  [test $HAVE_MEMPCPY = 0 || test $REPLACE_MEMPCPY = 1])
@@ -891,6 +925,13 @@ AC_DEFUN([gl_INIT],
   gl_CONDITIONAL([GL_COND_OBJ_PTHREAD_ONCE],
                  [test $HAVE_PTHREAD_ONCE = 0 || test $REPLACE_PTHREAD_ONCE = 1])
   gl_PTHREAD_MODULE_INDICATOR([pthread-once])
+  gl_FUNC_PTHREAD_SIGMASK
+  gl_CONDITIONAL([GL_COND_OBJ_PTHREAD_SIGMASK],
+                 [test $HAVE_PTHREAD_SIGMASK = 0 || test $REPLACE_PTHREAD_SIGMASK = 1])
+  AM_COND_IF([GL_COND_OBJ_PTHREAD_SIGMASK], [
+    gl_PREREQ_PTHREAD_SIGMASK
+  ])
+  gl_SIGNAL_MODULE_INDICATOR([pthread_sigmask])
   gl_FUNC_RAISE
   gl_CONDITIONAL([GL_COND_OBJ_RAISE],
                  [test $HAVE_RAISE = 0 || test $REPLACE_RAISE = 1])
@@ -925,6 +966,10 @@ AC_DEFUN([gl_INIT],
   AM_COND_IF([GL_COND_OBJ_REGEX], [
     gl_PREREQ_REGEX
   ])
+  gl_FUNC_REWINDDIR
+  gl_CONDITIONAL([GL_COND_OBJ_REWINDDIR],
+                 [test $HAVE_REWINDDIR = 0 || test $REPLACE_REWINDDIR = 1])
+  gl_DIRENT_MODULE_INDICATOR([rewinddir])
   gl_SAVE_CWD
   gl_SCHED_H
   gl_SCHED_H_REQUIRE_DEFAULTS
@@ -947,7 +992,7 @@ AC_DEFUN([gl_INIT],
   AC_PROG_MKDIR_P
   gl_SIGNBIT
   gl_CONDITIONAL([GL_COND_OBJ_SIGNBIT3], [test $REPLACE_SIGNBIT = 1])
-  gl_MATH_MODULE_INDICATOR([signbit])
+  gl_MATH_MODULE_INDICATOR([signbit-no-cxx])
   gl_SIGNALBLOCKING
   gl_CONDITIONAL([GL_COND_OBJ_SIGPROCMASK], [test $HAVE_POSIX_SIGNALBLOCKING = 0])
   AM_COND_IF([GL_COND_OBJ_SIGPROCMASK], [
@@ -979,6 +1024,9 @@ AC_DEFUN([gl_INIT],
   AC_PROG_MKDIR_P
   gl_STDCKDINT_H
   gl_CONDITIONAL_HEADER([stdckdint.h])
+  AC_PROG_MKDIR_P
+  gl_STDCOUNTOF_H
+  gl_CONDITIONAL_HEADER([stdcountof.h])
   AC_PROG_MKDIR_P
   gl_STDDEF_H
   gl_STDDEF_H_REQUIRE_DEFAULTS
@@ -1017,6 +1065,20 @@ AC_DEFUN([gl_INIT],
   gl_STDIO_MODULE_INDICATOR([fputs])
   gl_STDIO_MODULE_INDICATOR([puts])
   gl_STDIO_MODULE_INDICATOR([fwrite])
+  AC_REQUIRE([AC_CANONICAL_HOST])
+  USES_MSVCRT=0
+  case "$host_os" in
+    mingw* | windows*)
+      AC_EGREP_CPP([Special], [
+  #ifndef _UCRT
+   Special
+  #endif
+        ],
+        [USES_MSVCRT=1])
+      ;;
+  esac
+  gl_CONDITIONAL([GL_COND_OBJ_STDIO_CONSOLESAFE], [test $USES_MSVCRT = 1])
+  AC_CHECK_FUNCS_ONCE([vasprintf])
   gl_STDLIB_H
   gl_STDLIB_H_REQUIRE_DEFAULTS
   AC_PROG_MKDIR_P
@@ -1039,6 +1101,8 @@ AC_DEFUN([gl_INIT],
     gl_PREREQ_STRDUP
   ])
   gl_STRING_MODULE_INDICATOR([strdup])
+  gl_FUNC_STREQ
+  gl_STRING_MODULE_INDICATOR([streq])
   gl_FUNC_STRERROR
   gl_CONDITIONAL([GL_COND_OBJ_STRERROR], [test $REPLACE_STRERROR = 1])
   gl_MODULE_INDICATOR([strerror])
@@ -1063,6 +1127,12 @@ AC_DEFUN([gl_INIT],
     gl_PREREQ_STRNCASECMP
   ])
   gl_STRINGS_MODULE_INDICATOR([strncasecmp])
+  gl_FUNC_STRNCPY
+  gl_CONDITIONAL([GL_COND_OBJ_STRNCPY], [test $REPLACE_STRNCPY = 1])
+  AM_COND_IF([GL_COND_OBJ_STRNCPY], [
+    gl_PREREQ_STRNCPY
+  ])
+  gl_STRING_MODULE_INDICATOR([strncpy])
   gl_FUNC_STRNLEN
   gl_CONDITIONAL([GL_COND_OBJ_STRNLEN],
                  [test $HAVE_DECL_STRNLEN = 0 || test $REPLACE_STRNLEN = 1])
@@ -1070,6 +1140,7 @@ AC_DEFUN([gl_INIT],
     gl_PREREQ_STRNLEN
   ])
   gl_STRING_MODULE_INDICATOR([strnlen])
+  gl_STRING_MODULE_INDICATOR([strnul])
   gl_SYS_RANDOM_H
   gl_SYS_RANDOM_H_REQUIRE_DEFAULTS
   AC_PROG_MKDIR_P
@@ -1099,35 +1170,36 @@ AC_DEFUN([gl_INIT],
   gl_UNICASE_H
   gl_UNICASE_H_REQUIRE_DEFAULTS
   AC_PROG_MKDIR_P
-  gl_LIBUNISTRING_MODULE([1.3], [unicase/tolower])
-  gl_LIBUNISTRING_LIBHEADER([1.3], [unictype.h])
+  gl_LIBUNISTRING_MODULE([1.4], [unicase/tolower])
+  gl_LIBUNISTRING_MODULE([1.4], [unicase/toupper])
+  gl_LIBUNISTRING_LIBHEADER([1.4], [unictype.h])
   gl_UNICTYPE_H
   gl_UNICTYPE_H_REQUIRE_DEFAULTS
   AC_PROG_MKDIR_P
   AC_REQUIRE([AC_C_INLINE])
-  gl_LIBUNISTRING_MODULE([1.3], [unictype/ctype-alnum])
+  gl_LIBUNISTRING_MODULE([1.4], [unictype/ctype-alnum])
   AC_REQUIRE([AC_C_INLINE])
-  gl_LIBUNISTRING_MODULE([1.3], [unictype/ctype-alpha])
+  gl_LIBUNISTRING_MODULE([1.4], [unictype/ctype-alpha])
   AC_REQUIRE([AC_C_INLINE])
-  gl_LIBUNISTRING_MODULE([0.9.8], [unictype/ctype-blank])
+  gl_LIBUNISTRING_MODULE([1.4], [unictype/ctype-blank])
   AC_REQUIRE([AC_C_INLINE])
-  gl_LIBUNISTRING_MODULE([0.9.8], [unictype/ctype-cntrl])
+  gl_LIBUNISTRING_MODULE([1.4], [unictype/ctype-cntrl])
   AC_REQUIRE([AC_C_INLINE])
-  gl_LIBUNISTRING_MODULE([0.9.8], [unictype/ctype-digit])
+  gl_LIBUNISTRING_MODULE([1.4], [unictype/ctype-digit])
   AC_REQUIRE([AC_C_INLINE])
-  gl_LIBUNISTRING_MODULE([1.3], [unictype/ctype-graph])
+  gl_LIBUNISTRING_MODULE([1.4], [unictype/ctype-graph])
   AC_REQUIRE([AC_C_INLINE])
-  gl_LIBUNISTRING_MODULE([1.3], [unictype/ctype-lower])
+  gl_LIBUNISTRING_MODULE([1.4], [unictype/ctype-lower])
   AC_REQUIRE([AC_C_INLINE])
-  gl_LIBUNISTRING_MODULE([1.3], [unictype/ctype-print])
+  gl_LIBUNISTRING_MODULE([1.4], [unictype/ctype-print])
   AC_REQUIRE([AC_C_INLINE])
-  gl_LIBUNISTRING_MODULE([1.3], [unictype/ctype-punct])
+  gl_LIBUNISTRING_MODULE([1.4], [unictype/ctype-punct])
   AC_REQUIRE([AC_C_INLINE])
-  gl_LIBUNISTRING_MODULE([0.9.8], [unictype/ctype-space])
+  gl_LIBUNISTRING_MODULE([1.4], [unictype/ctype-space])
   AC_REQUIRE([AC_C_INLINE])
-  gl_LIBUNISTRING_MODULE([1.3], [unictype/ctype-upper])
+  gl_LIBUNISTRING_MODULE([1.4], [unictype/ctype-upper])
   AC_REQUIRE([AC_C_INLINE])
-  gl_LIBUNISTRING_MODULE([0.9.8], [unictype/ctype-xdigit])
+  gl_LIBUNISTRING_MODULE([1.4], [unictype/ctype-xdigit])
   gl_LIBUNISTRING_LIBHEADER([1.2], [uninorm.h])
   gl_UNINORM_H
   gl_UNINORM_H_REQUIRE_DEFAULTS
@@ -1147,7 +1219,7 @@ AC_DEFUN([gl_INIT],
   gl_UNITYPES_H
   gl_LIBUNISTRING_LIBHEADER([0.9.11], [uniwidth.h])
   AC_PROG_MKDIR_P
-  gl_LIBUNISTRING_MODULE([1.3], [uniwidth/width])
+  gl_LIBUNISTRING_MODULE([1.4], [uniwidth/width])
   gl_FUNC_UTIME
   gl_CONDITIONAL([GL_COND_OBJ_UTIME],
                  [test $HAVE_UTIME = 0 || test $REPLACE_UTIME = 1])
@@ -1200,6 +1272,18 @@ AC_DEFUN([gl_INIT],
                  [case "$host_os" in mingw* | windows*) true;; *) false;; esac])
   AC_REQUIRE([AC_CANONICAL_HOST])
   gl_CONDITIONAL([GL_COND_OBJ_WINDOWS_RWLOCK],
+                 [case "$host_os" in mingw* | windows*) true;; *) false;; esac])
+  AC_REQUIRE([AC_CANONICAL_HOST])
+  gl_CONDITIONAL([GL_COND_OBJ_WINDOWS_SPIN],
+                 [case "$host_os" in mingw* | windows*) true;; *) false;; esac])
+  gl_SYS_STAT_H_REQUIRE_DEFAULTS
+  AC_REQUIRE([AC_CANONICAL_HOST])
+  case "$host_os" in
+    mingw* | windows*) gl_MODULE_INDICATOR_INIT_VARIABLE([GNULIB_OVERRIDES_STRUCT_STAT], [1]) ;;
+  esac
+  AC_REQUIRE([gl_WINDOWS_STAT_TIMESPEC])
+  AC_REQUIRE([AC_CANONICAL_HOST])
+  gl_CONDITIONAL([GL_COND_OBJ_WINDOWS_TLS],
                  [case "$host_os" in mingw* | windows*) true;; *) false;; esac])
   gl_FUNC_WMEMCHR
   gl_CONDITIONAL([GL_COND_OBJ_WMEMCHR], [test $HAVE_WMEMCHR = 0])
@@ -1426,8 +1510,10 @@ AC_DEFUN([gl_FILE_LIST], [
   lib/c32isspace.c
   lib/c32isupper.c
   lib/c32isxdigit.c
+  lib/c32rtomb.c
   lib/c32to-impl.h
   lib/c32tolower.c
+  lib/c32toupper.c
   lib/c32width.c
   lib/canonicalize-lgpl.c
   lib/cdefs.h
@@ -1445,7 +1531,6 @@ AC_DEFUN([gl_FILE_LIST], [
   lib/dirname.h
   lib/dup2.c
   lib/dynarray.h
-  lib/eloop-threshold.h
   lib/errno.in.h
   lib/error.c
   lib/error.in.h
@@ -1470,6 +1555,8 @@ AC_DEFUN([gl_FILE_LIST], [
   lib/free.c
   lib/frexp.c
   lib/frexpl.c
+  lib/fseterr.c
+  lib/fseterr.h
   lib/fstat.c
   lib/fstatat.c
   lib/futimens.c
@@ -1518,6 +1605,8 @@ AC_DEFUN([gl_FILE_LIST], [
   lib/isnanf.c
   lib/isnanl-nolibm.h
   lib/isnanl.c
+  lib/issymlink.c
+  lib/issymlink.h
   lib/iswblank.c
   lib/iswctype-impl.h
   lib/iswctype.c
@@ -1534,6 +1623,8 @@ AC_DEFUN([gl_FILE_LIST], [
   lib/localcharset.h
   lib/locale.in.h
   lib/localeconv.c
+  lib/localeinfo.c
+  lib/localeinfo.h
   lib/lstat.c
   lib/malloc.c
   lib/malloc/dynarray-skeleton.c
@@ -1553,6 +1644,8 @@ AC_DEFUN([gl_FILE_LIST], [
   lib/math.in.h
   lib/mbchar.c
   lib/mbchar.h
+  lib/mbiter-aux.c
+  lib/mbiter-aux.h
   lib/mbiterf.c
   lib/mbiterf.h
   lib/mbrtoc32.c
@@ -1573,8 +1666,10 @@ AC_DEFUN([gl_FILE_LIST], [
   lib/mbtowc.c
   lib/memchr.c
   lib/memchr.valgrind
+  lib/memeq.c
   lib/mempcpy.c
   lib/memrchr.c
+  lib/min-eloop-threshold.h
   lib/minmax.h
   lib/mkdir.c
   lib/mkstemps.c
@@ -1602,6 +1697,7 @@ AC_DEFUN([gl_FILE_LIST], [
   lib/printf-parse.h
   lib/pthread-once.c
   lib/pthread.in.h
+  lib/pthread_sigmask.c
   lib/raise.c
   lib/rawmemchr.c
   lib/rawmemchr.valgrind
@@ -1614,6 +1710,7 @@ AC_DEFUN([gl_FILE_LIST], [
   lib/regex_internal.c
   lib/regex_internal.h
   lib/regexec.c
+  lib/rewinddir.c
   lib/save-cwd.c
   lib/save-cwd.h
   lib/sched.in.h
@@ -1639,8 +1736,11 @@ AC_DEFUN([gl_FILE_LIST], [
   lib/stat.c
   lib/stdarg.in.h
   lib/stdckdint.in.h
+  lib/stdcountof.in.h
   lib/stddef.in.h
   lib/stdint.in.h
+  lib/stdio-consolesafe.c
+  lib/stdio-impl.h
   lib/stdio-read.c
   lib/stdio-write.c
   lib/stdio.in.h
@@ -1650,7 +1750,8 @@ AC_DEFUN([gl_FILE_LIST], [
   lib/strcasecmp.c
   lib/strcasestr.c
   lib/strdup.c
-  lib/streq.h
+  lib/streq-opt.h
+  lib/streq.c
   lib/strerror-override.c
   lib/strerror-override.h
   lib/strerror.c
@@ -1658,9 +1759,11 @@ AC_DEFUN([gl_FILE_LIST], [
   lib/strings.in.h
   lib/stripslash.c
   lib/strncasecmp.c
+  lib/strncpy.c
   lib/strnlen.c
   lib/strnlen1.c
   lib/strnlen1.h
+  lib/strnul.c
   lib/sys_random.in.h
   lib/sys_stat.in.h
   lib/sys_time.in.h
@@ -1676,6 +1779,8 @@ AC_DEFUN([gl_FILE_LIST], [
   lib/unicase/simple-mapping.h
   lib/unicase/tolower.c
   lib/unicase/tolower.h
+  lib/unicase/toupper.c
+  lib/unicase/toupper.h
   lib/unictype.in.h
   lib/unictype/bitmap.h
   lib/unictype/ctype_alnum.c
@@ -1747,6 +1852,10 @@ AC_DEFUN([gl_FILE_LIST], [
   lib/windows-recmutex.h
   lib/windows-rwlock.c
   lib/windows-rwlock.h
+  lib/windows-spin.c
+  lib/windows-spin.h
+  lib/windows-tls.c
+  lib/windows-tls.h
   lib/wmemchr-impl.h
   lib/wmemchr.c
   lib/wmempcpy.c
@@ -1797,6 +1906,7 @@ AC_DEFUN([gl_FILE_LIST], [
   m4/free.m4
   m4/frexp.m4
   m4/frexpl.m4
+  m4/fseterr.m4
   m4/fstat.m4
   m4/fstatat.m4
   m4/futimens.m4
@@ -1809,6 +1919,7 @@ AC_DEFUN([gl_FILE_LIST], [
   m4/getopt.m4
   m4/getprogname.m4
   m4/getrandom.m4
+  m4/gettext_h.m4
   m4/gettime.m4
   m4/gettimeofday.m4
   m4/glob.m4
@@ -1848,6 +1959,7 @@ AC_DEFUN([gl_FILE_LIST], [
   m4/math_h.m4
   m4/mbchar.m4
   m4/mbiter.m4
+  m4/mbrtoc32-regular.m4
   m4/mbrtoc32.m4
   m4/mbrtowc.m4
   m4/mbsinit.m4
@@ -1855,6 +1967,7 @@ AC_DEFUN([gl_FILE_LIST], [
   m4/mbstate_t.m4
   m4/mbtowc.m4
   m4/memchr.m4
+  m4/memeq.m4
   m4/mempcpy.m4
   m4/memrchr.m4
   m4/minmax.m4
@@ -1885,12 +1998,14 @@ AC_DEFUN([gl_FILE_LIST], [
   m4/pthread-spin.m4
   m4/pthread_h.m4
   m4/pthread_rwlock_rdlock.m4
+  m4/pthread_sigmask.m4
   m4/raise.m4
   m4/rawmemchr.m4
   m4/readdir.m4
   m4/readlink.m4
   m4/realloc.m4
   m4/regex.m4
+  m4/rewinddir.m4
   m4/save-cwd.m4
   m4/sched_h.m4
   m4/setlocale_null.m4
@@ -1907,6 +2022,7 @@ AC_DEFUN([gl_FILE_LIST], [
   m4/std-gnu11.m4
   m4/stdarg.m4
   m4/stdckdint_h.m4
+  m4/stdcountof_h.m4
   m4/stddef_h.m4
   m4/stdint.m4
   m4/stdint_h.m4
@@ -1915,10 +2031,12 @@ AC_DEFUN([gl_FILE_LIST], [
   m4/strcasecmp.m4
   m4/strcasestr.m4
   m4/strdup.m4
+  m4/streq.m4
   m4/strerror.m4
   m4/string_h.m4
   m4/strings_h.m4
   m4/strncasecmp.m4
+  m4/strncpy.m4
   m4/strnlen.m4
   m4/sys_cdefs_h.m4
   m4/sys_random_h.m4
@@ -1952,6 +2070,7 @@ AC_DEFUN([gl_FILE_LIST], [
   m4/wctype.m4
   m4/wctype_h.m4
   m4/wcwidth.m4
+  m4/windows-stat-timespec.m4
   m4/wint_t.m4
   m4/wmemchr.m4
   m4/wmempcpy.m4

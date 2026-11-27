@@ -1,3 +1,4 @@
-version=4
-opts="pgpsigurlmangle=s/$/.asc/" \
-https://nano-editor.org/dist/v(\d)+/nano-([\d\.]+)\.tar\.xz
+Version: 5
+Source: https://nano-editor.org/dist/@ANY_VERSION@/
+Matching-Pattern: @PACKAGE@@ANY_VERSION@@ARCHIVE_EXT@
+Pgp-Sig-Url-Mangle: s/$/.asc/
